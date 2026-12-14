@@ -1,0 +1,16 @@
+{
+  "name": "numkit",
+  "version": "1.0.0",
+  "description": "NumKit — библиотека численных методов (TypeScript)",
+  "scripts": {
+    "build": "tsc -p . && esbuild src/ui/main.ts --bundle --format=iife --target=es2020 --outfile=js/numkit.js && esbuild tests/run.ts --bundle --platform=node --outfile=tests/run.js",
+    "verify": "python tests/verify.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

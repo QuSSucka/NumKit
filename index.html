@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumKit · Вычислительная математика</title>
+<link rel="stylesheet" href="css/numkit.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><div class="logo">∑</div><div><b>NumKit</b><small>численные методы</small></div></div>
+  <nav>
+    <a href="#lin" class="on"><i>01</i>СЛАУ</a>
+    <a href="#nl"><i>02</i>Нелинейные уравнения</a>
+    <a href="#ap"><i>03</i>Аппроксимация</a>
+    <a href="#int"><i>04</i>Интегрирование</a>
+    <a href="#dif"><i>05</i>Дифференцирование</a>
+  </nav>
+  <div class="side-bottom">
+    <label class="opt">Значащих цифр <select id="prec"><option>4</option><option selected>7</option><option>10</option><option>14</option></select></label>
+    <button id="theme" class="ghost">◐ Тёмная тема</button>
+    <div class="help">Числа можно вводить с запятой и выражениями: <code>pi/4</code>, <code>2^-3</code>.<br>Функции: sin cos tg ctg arcsin arccos arctg sh ch th exp ln lg sqrt abs, константы pi, e.</div>
+  </div>
+</aside>
+
+<main>
+<!-- ======================== 01 СЛАУ ======================== -->
+<section id="lin" class="page on">
+  <h1>Системы линейных алгебраических уравнений</h1>
+  <div class="grid2">
+    <div class="panel">
+      <label class="f"><span>Метод</span>
+        <select id="lin-method">
+          <option value="gc">Гаусс — главный элемент по столбцу</option>
+          <option value="gr">Гаусс — главный элемент по строке</option>
+          <option value="el">Элементарные нижние треугольные матрицы (LU, A⁻¹)</option>
+          <option value="ja">Метод Якоби</option>
+          <option value="se">Метод Зейделя</option>
+          <option value="cmp">Сравнение Якоби и Зейделя</option>
+        </select></label>
+      <label class="f"><span>Расширенная матрица [A | b] — строка на уравнение, b последним (можно через «|»)</span>
+        <textarea id="lin-M" rows="6" spellcheck="false"></textarea></label>
+      <div class="row iter-only">
+        <label class="f"><span>ε</span><input id="lin-eps" value="1e-6"></label>
+        <label class="f"><span>Предел итераций</span><input id="lin-max" value="1000"></label>
+        <label class="f"><span>x⁽⁰⁾ (пусто — нули)</span><input id="lin-x0" placeholder="0 0 0 0"></label>
+      </div>
+      <div class="examples"><span>Примеры:</span>
+        <button data-ex="lin1">Гаусс 4×4</button><button data-ex="lin2">Обратная 4×4</button>
+        <button data-ex="lin3">Итерации 5×5</button><button data-ex="lin4">Нет диаг. преобладания</button></div>
+      <div class="actions"><button class="go" id="lin-go">Решить</button></div>
+      <div class="msg" id="lin-msg"></div>
+    </div>
+    <div class="panel"><div id="lin-chart"></div></div>
+  </div>
+  <div class="panel out"><div class="out-head"><h2>Протокол решения</h2><div><button class="ghost copy">Копировать</button><button class="ghost save">Сохранить .txt</button></div></div><div class="res" id="lin-res"></div></div>
+</section>
+
+<!-- ======================== 02 НУ ======================== -->
+<section id="nl" class="page">
+  <h1>Нелинейные уравнения и системы</h1>
+  <div class="grid2">
+    <div class="panel">
+      <div class="switch"><button data-mode="eq" class="on">f(x) = 0</button><button data-mode="sys">Система F(x) = 0</button></div>
+      <div id="nl-eq">
+        <label class="f"><span>f(x)</span><input id="nl-f" value="x^3 - 6x + 2"></label>
+        <div class="row">
+          <label class="f"><span>a</span><input id="nl-a" value="-4"></label>
+          <label class="f"><span>b</span><input id="nl-b" value="4"></label>
+          <label class="f"><span>Частей отделения N</span><input id="nl-N" value="16"></label>
+        </div>
+        <div class="row">
+          <label class="f"><span>Делить пополам до длины</span><input id="nl-len" value="0.1"></label>
+          <label class="f"><span>Точность ε</span><input id="nl-eps" value="1e-6"></label>
+        </div>
+        <label class="f"><span>φ(x) для простой итерации — необязательно</span><input id="nl-phi" placeholder="по умолчанию x − λ·f(x), λ = 2/(m+M)"></label>
+        <div class="examples"><span>Примеры:</span><button data-ex="nl1">x³ − 6x + 2</button><button data-ex="nl2">e⁻ˣ − sin x</button><button data-ex="nl3">x − cos x (φ задана)</button></div>
+      </div>
+      <div id="nl-sys" hidden>
+        <label class="f"><span>Уравнения fᵢ = 0, по одному в строке</span><textarea id="nl-F" rows="3" spellcheck="false"></textarea></label>
+        <div class="row">
+          <label class="f"><span>Неизвестные</span><input id="nl-vars" value="x y"></label>
+          <label class="f"><span>Начальное приближение</span><input id="nl-x0" value="-0.2 -0.8"></label>
+          <label class="f"><span>ε</span><input id="nl-seps" value="1e-6"></label>
+        </div>
+        <div class="examples"><span>Примеры:</span><button data-ex="ns1">sin / cos</button><button data-ex="ns2">окружность и гипербола</button><button data-ex="ns3">3 уравнения</button></div>
+      </div>
+      <div class="actions"><button class="go" id="nl-go">Решить</button></div>
+      <div class="msg" id="nl-msg"></div>
+    </div>
+    <div class="panel"><div id="nl-chart"></div></div>
+  </div>
+  <div class="panel out"><div class="out-head"><h2>Протокол решения</h2><div><button class="ghost copy">Копировать</button><button class="ghost save">Сохранить .txt</button></div></div><div class="res" id="nl-res"></div></div>
+</section>
+
+<!-- ======================== 03 Аппроксимация ======================== -->
+<section id="ap" class="page">
+  <h1>Аппроксимация табличной функции</h1>
+  <div class="grid2">
+    <div class="panel">
+      <label class="f"><span>Таблица: в каждой строке «x y»</span><textarea id="ap-T" rows="7" spellcheck="false"></textarea></label>
+      <div class="row">
+        <label class="f"><span>Заполнить y по формуле</span><input id="ap-gen" value="ln(x)*cos(x/2) + 1"></label>
+        <button class="ghost" id="ap-genbtn" style="align-self:end">Заполнить</button>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="ap-n" checked>Многочлен Ньютона</label>
+        <label><input type="checkbox" id="ap-l" checked>Кусочно-линейная</label>
+        <label><input type="checkbox" id="ap-s" checked>Кубический сплайн</label>
+        <label><input type="checkbox" id="ap-q" checked>МНК, многочлен</label>
+        <label><input type="checkbox" id="ap-e">МНК, y = a·e^(bx)</label>
+      </div>
+      <div class="row">
+        <label class="f"><span>Степень МНК</span><input id="ap-m" value="2"></label>
+        <label class="f"><span>Сплайн</span><select id="ap-bc"><option value="natural">S″ = 0 на концах</option><option value="clamped">заданы S′ на концах</option></select></label>
+        <label class="f bc"><span>S′(x₀); S′(xₙ)</span><input id="ap-d" value="0; 0"></label>
+      </div>
+      <div class="row">
+        <label class="f"><span>Точка x*</span><input id="ap-x" value="2.8"></label>
+        <label class="f"><span>Исходная функция (для сравнения)</span><input id="ap-true" value="ln(x)*cos(x/2) + 1"></label>
+      </div>
+      <div class="examples"><span>Примеры:</span><button data-ex="ap1">ln x·cos(x/2) + 1</button><button data-ex="ap2">Рунге 1/(1+x²)</button><button data-ex="ap3">МНК: рост</button></div>
+      <div class="actions"><button class="go" id="ap-go">Построить</button></div>
+      <div class="msg" id="ap-msg"></div>
+    </div>
+    <div class="panel"><div id="ap-chart"></div></div>
+  </div>
+  <div class="panel out"><div class="out-head"><h2>Протокол решения</h2><div><button class="ghost copy">Копировать</button><button class="ghost save">Сохранить .txt</button></div></div><div class="res" id="ap-res"></div></div>
+</section>
+
+<!-- ======================== 04 Интегрирование ======================== -->
+<section id="int" class="page">
+  <h1>Численное интегрирование</h1>
+  <div class="grid2">
+    <div class="panel">
+      <label class="f"><span>Подынтегральная функция f(x)</span><input id="in-f" value="sqrt(1 + x^3)"></label>
+      <div class="row">
+        <label class="f"><span>a</span><input id="in-a" value="0"></label>
+        <label class="f"><span>b</span><input id="in-b" value="2"></label>
+        <label class="f"><span>Шагов n</span><input id="in-n" value="12"></label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" data-r="left" checked>левых прямоугольников</label>
+        <label><input type="checkbox" data-r="right" checked>правых прямоугольников</label>
+        <label><input type="checkbox" data-r="middle" checked>средних прямоугольников</label>
+        <label><input type="checkbox" data-r="trapezoid" checked>трапеций</label>
+        <label><input type="checkbox" data-r="simpson" checked>Симпсона</label>
+      </div>
+      <div class="row">
+        <label class="f"><span>Подробно (Рунге по отрезкам) для</span><select id="in-rule">
+          <option value="left">левых прямоугольников</option><option value="right">правых прямоугольников</option><option value="middle">средних прямоугольников</option><option value="trapezoid" selected>трапеций</option><option value="simpson">Симпсона</option></select></label>
+        <label class="f"><span>ε для двойного пересчёта</span><input id="in-eps" value="1e-5"></label>
+      </div>
+      <div class="examples"><span>Примеры:</span><button data-ex="in1">√(1+x³) на [0;2]</button><button data-ex="in2">x·eˣ на [0;1]</button><button data-ex="in3">1/x на [1;2]</button></div>
+      <div class="actions"><button class="go" id="in-go">Вычислить</button></div>
+      <div class="msg" id="in-msg"></div>
+    </div>
+    <div class="panel"><div id="in-chart"></div></div>
+  </div>
+  <div class="panel out"><div class="out-head"><h2>Протокол решения</h2><div><button class="ghost copy">Копировать</button><button class="ghost save">Сохранить .txt</button></div></div><div class="res" id="in-res"></div></div>
+</section>
+
+<!-- ======================== 05 Дифференцирование ======================== -->
+<section id="dif" class="page">
+  <h1>Численное дифференцирование: метод неопределённых коэффициентов</h1>
+  <div class="grid2">
+    <div class="panel">
+      <div class="switch"><button data-src="fn" class="on">f(x) формулой</button><button data-src="tab">f(x) таблицей</button></div>
+      <label class="f" id="df-fw"><span>f(x)</span><input id="df-f" value="ln(x)*cos(x)"></label>
+      <div class="row">
+        <label class="f"><span>x*</span><input id="df-x" value="2"></label>
+        <label class="f"><span>Порядок k</span><input id="df-k" value="1"></label>
+      </div>
+      <div class="row">
+        <label class="f"><span>Узлы</span><select id="df-kind"><option value="c">симметричные</option><option value="r">вперёд</option><option value="l">назад</option><option value="u">свой список</option></select></label>
+        <label class="f tpl"><span>Число узлов</span><input id="df-m" value="5"></label>
+        <label class="f tpl"><span>Шаг h</span><input id="df-h" value="0.1"></label>
+      </div>
+      <label class="f lst" hidden><span>Узлы x₀ … xₘ₋₁</span><input id="df-nodes" value="2 2.15 2.4 2.5"></label>
+      <label class="f tab" hidden><span>Значения f(xᵢ) по узлам</span><input id="df-vals"></label>
+      <label class="f fnonly"><span>Точная производная (необязательно, для сравнения)</span><input id="df-exact" placeholder="пусто — эталон по 9 узлам"></label>
+      <div class="examples"><span>Примеры:</span><button data-ex="d1">f′, 5 узлов</button><button data-ex="d2">f″, 5 узлов</button><button data-ex="d3">f′, неравные шаги</button><button data-ex="d4">таблица</button></div>
+      <div class="actions"><button class="go" id="df-go">Вычислить</button></div>
+      <div class="msg" id="df-msg"></div>
+    </div>
+    <div class="panel"><div id="df-chart"></div><div id="df-chart2"></div></div>
+  </div>
+  <div class="panel out"><div class="out-head"><h2>Протокол решения</h2><div><button class="ghost copy">Копировать</button><button class="ghost save">Сохранить .txt</button></div></div><div class="res" id="df-res"></div></div>
+</section>
+</main>
+<script src="js/numkit.js"></script>
+</body>
+</html>
